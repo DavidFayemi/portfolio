@@ -1,10 +1,13 @@
 import { dockApps } from "@constants";
 import { useGSAP } from "@gsap/react";
+import useWindowStore from "@store/window.store";
 import gsap from "gsap";
 import { useRef } from "react";
 import { Tooltip } from "react-tooltip";
 const Dock = () => {
+  const { openWindow, closeWindow, windows } = useWindowStore();
   const dockRef = useRef(null);
+  // icon animations
   useGSAP(() => {
     const dock = dockRef.current;
     if (!dock) return () => {};
@@ -40,7 +43,22 @@ const Dock = () => {
       dock.removeEventListener("mouseleave", resetIcons);
     };
   }, []);
-  const toggleApp = (app) => {};
+  // open app
+  const toggleApp = (app) => {
+    if (!app.canOpen) return;
+
+    const window = windows[app.id];
+    if (!window) {
+      console.error(`Window not found for app ${app.id}`);
+      return;
+    }
+    if (window.isOpen) {
+      closeWindow(app.id);
+    } else {
+      openWindow(app.id);
+    }
+    console.log(windows);
+  };
   return (
     <section id="dock">
       <div className="dock-container" ref={dockRef}>

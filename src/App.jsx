@@ -2,7 +2,7 @@ import { Dock, Navbar, Welcome } from "@components";
 
 const App = () => {
   return (
-    <main classname="">
+    <main className="">
       {/* Navbar */}
       <Navbar />
       <Welcome />
