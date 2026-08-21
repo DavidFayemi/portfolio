@@ -49,7 +49,7 @@ const Terminal = () => {
           </p>
           <p className="text-black">
             <Flag size={15} fill="black" />
-            Render Time: 3ms
+            Render Time: 25ms
           </p>
         </div>
       </div>
